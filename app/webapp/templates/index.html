@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Shafmet</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <div id="app">
+
+        <!-- ============ SPLASH SCREEN ============ -->
+        <section id="screen-splash" class="screen screen-splash active">
+            <div class="splash-logo">
+                <svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M48 8L18 38H40L28 60L78 30H54L66 8H48Z" fill="white"/>
+                </svg>
+            </div>
+            <div class="splash-loader"></div>
+        </section>
+
+        <!-- ============ HOME SCREEN ============ -->
+        <section id="screen-home" class="screen">
+            <header class="home-header">
+                <div>
+                    <p class="greeting">salom</p>
+                    <h1 class="username" id="home-username">Foydalanuvchi</h1>
+                </div>
+                <div class="logo-mini">
+                    <svg width="28" height="28" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M48 8L18 38H40L28 60L78 30H54L66 8H48Z" fill="#4D8BFF"/>
+                    </svg>
+                </div>
+            </header>
+
+            <div class="profile-card" id="btn-attendance-card">
+                <div class="profile-card-top">
+                    <img id="home-avatar" class="profile-avatar" src="/static/img/avatar-placeholder.svg" alt="">
+                    <div class="profile-info">
+                        <p class="profile-name" id="home-fullname">Foydalanuvchi</p>
+                        <p class="profile-position" id="home-position">ichki do'kon ishchisi</p>
+                    </div>
+                    <span class="chevron">›</span>
+                </div>
+                <div class="profile-card-bottom">
+                    <span class="pill"><i class="ic-calendar"></i> <span id="home-date">—</span></span>
+                    <span class="pill" id="home-status-pill"><i class="ic-clock"></i> <span id="home-status-text">Face ID dan o'tish</span></span>
+                </div>
+            </div>
+
+            <h2 class="section-title">Topshiriqlar</h2>
+            <div class="tasks-list" id="home-tasks-list">
+                <!-- JS orqali to'ldiriladi -->
+            </div>
+        </section>
+
+        <!-- ============ FACE ID / ISHGA KELISH SCREEN ============ -->
+        <section id="screen-checkin" class="screen">
+            <header class="simple-header">
+                <p class="greeting">salom</p>
+                <h1 class="username" id="checkin-username">Foydalanuvchi</h1>
+            </header>
+
+            <div class="white-card checkin-card">
+                <div class="card-row-icon">
+                    <div class="round-icon-dark"><i class="ic-phone"></i></div>
+                    <div>
+                        <p class="card-row-title">Ishga Kelish</p>
+                        <p class="card-row-sub">8:00 dan 19:00</p>
+                    </div>
+                </div>
+                <p class="card-desc">ishga kelganligingizni tasdiqlang va bemalol oz ish faoliyatingizni davm ettiring</p>
+                <p class="card-link">rasmga olish orqali face id dan ating</p>
+
+                <button class="btn-primary" id="btn-open-camera-checkin">
+                    <i class="ic-camera"></i> Rasmga Olish
+                </button>
+            </div>
+        </section>
+
+        <!-- ============ CAMERA SCREEN (universal: checkin / task) ============ -->
+        <section id="screen-camera" class="screen screen-camera">
+            <header class="camera-header">
+                <button class="btn-back" id="btn-camera-back"><span>‹</span> ortga</button>
+            </header>
+
+            <div class="camera-stage">
+                <video id="camera-video" autoplay playsinline></video>
+                <canvas id="camera-canvas" style="display:none;"></canvas>
+                <img id="camera-preview-img" class="camera-preview-img" style="display:none;" alt="">
+                <button class="camera-close-x" id="btn-camera-close" style="display:none;">✕</button>
+            </div>
+
+            <p class="camera-hint" id="camera-hint">Yuzingizni doira ichiga joylashtiring</p>
+
+            <div class="camera-controls" id="camera-shoot-controls">
+                <button class="shutter-btn" id="btn-shutter"></button>
+            </div>
+
+            <div class="camera-controls" id="camera-confirm-controls" style="display:none;">
+                <button class="btn-primary btn-confirm-photo" id="btn-confirm-photo">
+                    <span id="confirm-photo-label">Tasdiqlash Yuzni</span> <span>›</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ============ SUCCESS: CHECK-IN ============ -->
+        <section id="screen-success-checkin" class="screen screen-success">
+            <div class="success-blur-bg"></div>
+            <div class="success-content">
+                <div class="success-emoji">⏰</div>
+                <h2 class="success-title" id="success-checkin-title">Ishga vaqtida keldingiz</h2>
+                <p class="success-sub">ishga vaqtida keldingiz zo'r 👏</p>
+                <button class="btn-primary btn-pill" id="btn-start-work">ish boshlash</button>
+            </div>
+        </section>
+
+        <!-- ============ TASK DETAIL SCREEN ============ -->
+        <section id="screen-task-detail" class="screen">
+            <header class="simple-header">
+                <p class="greeting">salom</p>
+                <h1 class="username" id="task-username">Foydalanuvchi</h1>
+            </header>
+
+            <div class="white-card">
+                <div class="card-row-icon">
+                    <div class="round-icon-dark"><i class="ic-broom"></i></div>
+                    <div>
+                        <p class="card-row-title" id="task-title">Tozalikga Rioya Qilish</p>
+                        <p class="card-row-sub" id="task-subtitle">Hududiy tozalik</p>
+                    </div>
+                </div>
+                <p class="card-desc" id="task-description">Hududiy tozalik rioya qilish va foto otchot qilish va pul ishlash</p>
+                <p class="card-bonus">Sizga Bonus: <span id="task-bonus-amount">5 000</span> so'm</p>
+
+                <button class="btn-primary" id="btn-open-camera-task">
+                    <i class="ic-camera"></i> Rasmga Olish
+                </button>
+            </div>
+        </section>
+
+        <!-- ============ SUCCESS: TASK ============ -->
+        <section id="screen-success-task" class="screen screen-success">
+            <div class="success-blur-bg"></div>
+            <div class="success-content">
+                <div class="success-emoji">🎁</div>
+                <h2 class="success-title">Topshiriq Muvofaqyatli Bajarldi</h2>
+                <p class="success-sub" id="success-task-bonus">Bonusingiz Tez Orada Beriladi</p>
+                <button class="btn-primary btn-pill" id="btn-task-back-home">Qaytish</button>
+            </div>
+        </section>
+
+        <!-- ============ CALENDAR SCREEN ============ -->
+        <section id="screen-calendar" class="screen">
+            <header class="home-header">
+                <div>
+                    <p class="greeting">salom</p>
+                    <h1 class="username" id="calendar-username">Foydalanuvchi</h1>
+                </div>
+                <div class="logo-mini">
+                    <svg width="28" height="28" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M48 8L18 38H40L28 60L78 30H54L66 8H48Z" fill="#4D8BFF"/>
+                    </svg>
+                </div>
+            </header>
+
+            <div class="calendar-card">
+                <p class="calendar-month" id="calendar-month-label">iyun</p>
+                <div class="calendar-stats">
+                    <span>ish kuni : <b class="text-blue" id="calendar-workdays">15 kun</b></span>
+                    <span>dam: <b class="text-red" id="calendar-offdays">2 kun</b></span>
+                </div>
+                <div class="calendar-grid" id="calendar-grid">
+                    <!-- JS orqali to'ldiriladi -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PROFILE SCREEN ============ -->
+        <section id="screen-profile" class="screen">
+            <header class="home-header">
+                <div>
+                    <p class="greeting">profil</p>
+                    <h1 class="username" id="profile-username">Foydalanuvchi</h1>
+                </div>
+                <div class="logo-mini">
+                    <svg width="28" height="28" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M48 8L18 38H40L28 60L78 30H54L66 8H48Z" fill="#4D8BFF"/>
+                    </svg>
+                </div>
+            </header>
+
+            <div class="profile-balance-card">
+                <p class="balance-label">Joriy balansingiz</p>
+                <h2 class="balance-amount" id="profile-balance">0 so'm</h2>
+                <div class="balance-row">
+                    <div class="balance-stat">
+                        <p class="balance-stat-value text-green" id="profile-total-bonus">+0</p>
+                        <p class="balance-stat-label">Jami bonus</p>
+                    </div>
+                    <div class="balance-stat">
+                        <p class="balance-stat-value text-red" id="profile-total-penalty">-0</p>
+                        <p class="balance-stat-label">Jami jarima</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title">So'nggi tranzaksiyalar</h2>
+            <div class="transactions-list" id="profile-transactions-list">
+                <!-- JS orqali to'ldiriladi -->
+            </div>
+        </section>
+
+        <!-- ============ NOTIFICATIONS SCREEN ============ -->
+        <section id="screen-notifications" class="screen">
+            <header class="simple-header">
+                <p class="greeting">salom</p>
+                <h1 class="username" id="notif-username">Foydalanuvchi</h1>
+            </header>
+
+            <h2 class="section-title">Bildirishnomalar</h2>
+            <div class="notif-list" id="notif-list">
+                <!-- JS orqali to'ldiriladi -->
+            </div>
+        </section>
+
+        <!-- ============ BOTTOM NAV ============ -->
+        <nav class="bottom-nav" id="bottom-nav">
+            <button class="nav-item active" data-screen="screen-home">
+                <i class="ic-home"></i><span>asosiy</span>
+            </button>
+            <button class="nav-item" data-screen="screen-calendar">
+                <i class="ic-calendar-nav"></i><span>ish kunlari</span>
+            </button>
+            <button class="nav-item" data-screen="screen-notifications">
+                <i class="ic-chat"></i><span>xabar</span>
+            </button>
+            <button class="nav-item" data-screen="screen-profile">
+                <i class="ic-user"></i><span>profil</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/camera.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
