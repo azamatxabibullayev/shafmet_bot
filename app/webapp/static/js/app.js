@@ -1,12 +1,7 @@
-/**
- * Shafmet WebApp — asosiy frontend logika.
- * SPA navigatsiya + barcha sahifalarni backend ma'lumotlari bilan to'ldirish.
- */
-
 const App = {
     currentUser: null,
-    currentTask: null, // hozir ochilgan topshiriq (camera oqimi uchun)
-    cameraContext: null, // "checkin" | "checkout" | "task"
+    currentTask: null,
+    cameraContext: null,
 
     async init() {
         if (window.Telegram && window.Telegram.WebApp) {
@@ -26,7 +21,6 @@ const App = {
         this.fillUserPlaceholders();
         await this.loadHomeScreen();
 
-        // Splash ekranni bir oz ko'rsatib, keyin home ga o'tamiz
         setTimeout(() => this.showScreen("screen-home"), 900);
     },
 
@@ -54,9 +48,6 @@ const App = {
         return `${days[date.getDay()]}-${date.getDate()}-${months[date.getMonth()]}`;
     },
 
-    // -------------------------------------------------------------
-    // NAVIGATSIYA
-    // -------------------------------------------------------------
     bindNav() {
         document.querySelectorAll(".nav-item").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -82,23 +73,19 @@ const App = {
     },
 
     bindStaticButtons() {
-        // Profil kartasi bosilganda -> ishga kelish / Face ID sahifasi
         document.getElementById("btn-attendance-card").addEventListener("click", () => {
             this.showScreen("screen-checkin");
         });
 
-        // Ishga kelish -> kamera ochish
         document.getElementById("btn-open-camera-checkin").addEventListener("click", () => {
             this.openCameraFor("checkin");
         });
 
-        // Kamera ekranidagi "ortga"
         document.getElementById("btn-camera-back").addEventListener("click", () => {
             CameraModule.close();
             this.showScreen(this.cameraContext === "task" ? "screen-task-detail" : "screen-checkin");
         });
 
-        // Ish boshlash (success-checkin dan home ga)
         document.getElementById("btn-start-work").addEventListener("click", () => {
             this.showScreen("screen-home");
             this.loadHomeScreen();
@@ -106,12 +93,10 @@ const App = {
             document.querySelector('.nav-item[data-screen="screen-home"]').classList.add("active");
         });
 
-        // Task detail -> kamera ochish
         document.getElementById("btn-open-camera-task").addEventListener("click", () => {
             this.openCameraFor("task");
         });
 
-        // Success-task dan qaytish
         document.getElementById("btn-task-back-home").addEventListener("click", () => {
             this.showScreen("screen-home");
             this.loadHomeScreen();
@@ -120,9 +105,6 @@ const App = {
         });
     },
 
-    // -------------------------------------------------------------
-    // KAMERA OQIMI (checkin / task)
-    // -------------------------------------------------------------
     async openCameraFor(context) {
         this.cameraContext = context;
 
@@ -166,9 +148,6 @@ const App = {
         this.showScreen("screen-success-task");
     },
 
-    // -------------------------------------------------------------
-    // HOME SCREEN
-    // -------------------------------------------------------------
     async loadHomeScreen() {
         try {
             const attendance = await Api.getTodayAttendance();
@@ -236,9 +215,6 @@ const App = {
         this.showScreen("screen-task-detail");
     },
 
-    // -------------------------------------------------------------
-    // CALENDAR SCREEN
-    // -------------------------------------------------------------
     async loadCalendarScreen() {
         const now = new Date();
         try {
@@ -265,9 +241,6 @@ const App = {
         });
     },
 
-    // -------------------------------------------------------------
-    // PROFILE SCREEN
-    // -------------------------------------------------------------
     async loadProfileScreen() {
         try {
             const me = await Api.getMe();
@@ -319,9 +292,6 @@ const App = {
         });
     },
 
-    // -------------------------------------------------------------
-    // NOTIFICATIONS SCREEN
-    // -------------------------------------------------------------
     async loadNotificationsScreen() {
         try {
             const notifications = await Api.getNotifications();

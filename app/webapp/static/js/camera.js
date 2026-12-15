@@ -1,8 +1,3 @@
-/**
- * Camera modul.
- * MUHIM: faqat real kamera oqimi (getUserMedia) ishlatiladi, fayl tanlash/galereya YO'Q.
- * Bu Face ID va topshiriq tasdiqlash uchun bitta umumiy kamera ekranida ishlaydi.
- */
 const CameraModule = (() => {
     let stream = null;
     let capturedPhotoBase64 = null;
@@ -57,7 +52,6 @@ const CameraModule = (() => {
         canvas.height = 480;
         const ctx = canvas.getContext("2d");
 
-        // Markazdan kvadrat qilib kesib olamiz (doira ko'rinishiga mos)
         const sx = (video.videoWidth - size) / 2;
         const sy = (video.videoHeight - size) / 2;
         ctx.drawImage(video, sx, sy, size, size, 0, 0, 480, 480);
@@ -91,7 +85,6 @@ const CameraModule = (() => {
         onConfirmCallback = null;
     }
 
-    // Tugmalarni bog'laymiz (bir marta, sahifa yuklanganda)
     document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("btn-shutter").addEventListener("click", capture);
         document.getElementById("btn-camera-close").addEventListener("click", retake);

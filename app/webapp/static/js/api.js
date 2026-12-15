@@ -1,7 +1,3 @@
-/**
- * API client.
- * Har bir so'rovga Telegram WebApp initData'ni header orqali yuboradi.
- */
 const API_BASE = "/api";
 
 function getInitData() {
@@ -9,7 +5,6 @@ function getInitData() {
         const initData = window.Telegram.WebApp.initData;
         if (initData) return initData;
     }
-    // Telegramdan tashqarida (brauzerda) test qilish uchun fallback
     return "dev_mode_bypass";
 }
 
