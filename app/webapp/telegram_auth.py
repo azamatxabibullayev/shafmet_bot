@@ -44,4 +44,4 @@ def is_dev_mode_bypass(init_data: str) -> bool:
     'dev_mode' so'zi bilan boshlansa tekshiruvni o'tkazib yuboradi.
     PRODUCTIONDA BU FUNKSIYA OLIB TASHLANISHI SHART!
     """
-    return init_data == "dev_mode_bypass"
+    return settings.DEBUG and init_data == "dev_mode_bypass"

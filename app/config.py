@@ -14,8 +14,10 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     # --- Telegram Bot ---
+    DEBUG: bool = False
+
     BOT_TOKEN: str
-    ADMIN_IDS: str = ""  # "123456789,987654321" - vergul orqali bir nechta admin
+    ADMIN_IDS: str = ""
 
     # --- WebApp ---
     WEBAPP_HOST: str = "0.0.0.0"
@@ -24,13 +26,13 @@ class Settings(BaseSettings):
 
     # --- PostgreSQL ---
     POSTGRES_USER: str = "shafmet"
-    POSTGRES_PASSWORD: str = "shafmet"
+    POSTGRES_PASSWORD: str = ""
     POSTGRES_DB: str = "shafmet_db"
     POSTGRES_HOST: str = "localhost"
     POSTGRES_PORT: int = 5432
 
     # --- JWT (webapp ichki sessiya tokeni uchun) ---
-    JWT_SECRET: str = "change-me-please-very-secret-key"
+    JWT_SECRET: str = ""
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 kun
 
