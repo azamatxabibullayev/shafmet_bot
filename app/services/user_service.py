@@ -1,6 +1,3 @@
-"""
-User service - foydalanuvchilar bilan bog'liq barcha biznes-logika.
-"""
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -44,7 +41,6 @@ async def get_or_create_user(
     full_name: str,
     username: str | None = None,
 ) -> tuple[User, bool]:
-    """Foydalanuvchini topadi yoki yangi yaratadi. (user, created) qaytaradi."""
     user = await get_user_by_telegram_id(session, telegram_id)
     if user:
         return user, False

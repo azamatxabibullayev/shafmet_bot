@@ -1,7 +1,3 @@
-"""
-Bot ishga tushirish nuqtasi.
-Polling rejimida ishlaydi (MVP uchun eng oson va ishonchli usul).
-"""
 import asyncio
 import logging
 
@@ -26,17 +22,13 @@ async def main():
     )
     dp = Dispatcher()
 
-    # Database session middleware - har bir handlerga session beradi
     dp.message.middleware(DatabaseMiddleware())
     dp.callback_query.middleware(DatabaseMiddleware())
 
-    # Handlerlarni ulash
     dp.include_router(start.router)
 
-    # Notification servisi uchun bot instance'ni o'rnatamiz
     set_bot_instance(bot)
 
-    # Jadvallarni yaratish (dev/MVP uchun; productionda Alembic ishlatiladi)
     await init_models()
     logger.info("Database jadvallari tayyor.")
 

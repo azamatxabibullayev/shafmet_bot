@@ -1,7 +1,3 @@
-"""
-FastAPI WebApp server.
-Telegram Mini App frontend'ini va REST API'ni xizmat qiladi.
-"""
 from pathlib import Path
 
 from fastapi import FastAPI, Request

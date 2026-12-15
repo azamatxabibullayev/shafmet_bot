@@ -1,6 +1,3 @@
-"""
-Pydantic schemalar - API javoblari uchun.
-"""
 from datetime import datetime, date
 
 from pydantic import BaseModel
@@ -41,7 +38,7 @@ class AttendanceOut(BaseModel):
 
 
 class CheckInRequest(BaseModel):
-    photo_base64: str  # "data:image/jpeg;base64,...." formatida frontend'dan keladi
+    photo_base64: str
 
 
 class TaskCompleteRequest(BaseModel):

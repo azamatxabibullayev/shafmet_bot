@@ -1,7 +1,3 @@
-"""
-Base64 formatdagi rasmni diskka saqlash uchun utility.
-Kelajakda S3/CDN ga almashtirish mumkin, interfeys o'zgarmaydi.
-"""
 import base64
 import uuid
 from pathlib import Path
@@ -11,10 +7,6 @@ UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def save_base64_photo(photo_base64: str, prefix: str = "photo") -> str:
-    """
-    'data:image/jpeg;base64,xxxx' formatidagi satrni qabul qiladi,
-    diskka saqlaydi va public URL path qaytaradi.
-    """
     if "," in photo_base64:
         header, encoded = photo_base64.split(",", 1)
     else:

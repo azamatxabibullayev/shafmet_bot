@@ -1,8 +1,3 @@
-"""
-Shafmet Bot - Konfiguratsiya
-Barcha sozlamalar .env faylidan o'qiladi.
-"""
-from dataclasses import dataclass
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -13,30 +8,25 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
-    # --- Telegram Bot ---
     DEBUG: bool = False
 
     BOT_TOKEN: str
     ADMIN_IDS: str = ""
 
-    # --- WebApp ---
     WEBAPP_HOST: str = "0.0.0.0"
     WEBAPP_PORT: int = 8000
-    WEBAPP_URL: str = "https://example.com"  # VPS domeni / HTTPS shart (Telegram talabi)
+    WEBAPP_URL: str = "https://example.com"
 
-    # --- PostgreSQL ---
     POSTGRES_USER: str = "shafmet"
     POSTGRES_PASSWORD: str = ""
     POSTGRES_DB: str = "shafmet_db"
     POSTGRES_HOST: str = "localhost"
     POSTGRES_PORT: int = 5432
 
-    # --- JWT (webapp ichki sessiya tokeni uchun) ---
     JWT_SECRET: str = ""
     JWT_ALGORITHM: str = "HS256"
-    JWT_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 kun
+    JWT_EXPIRE_MINUTES: int = 60 * 24 * 7
 
-    # --- Do'kon manzili (kelajakda geolokatsiya uchun tayyor turadi) ---
     SHOP_LATITUDE: float = 41.311081
     SHOP_LONGITUDE: float = 69.279737
     SHOP_RADIUS_METERS: int = 150

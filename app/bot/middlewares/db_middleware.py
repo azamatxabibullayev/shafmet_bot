@@ -1,7 +1,3 @@
-"""
-Database session middleware.
-Har bir handler chaqirilganda avtomatik AsyncSession beradi.
-"""
 from typing import Callable, Awaitable, Any
 
 from aiogram import BaseMiddleware

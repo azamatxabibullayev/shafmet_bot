@@ -1,10 +1,3 @@
-"""
-Telegram WebApp initData tasdiqlash.
-Telegram WebApp har bir so'rovga "initData" yuboradi, biz buni BOT_TOKEN bilan
-HMAC-SHA256 orqali tekshiramiz - shu orqali so'rov haqiqatan Telegramdan
-kelganini va foydalanuvchi ID'sini ishonchli olamiz.
-Docs: https://core.telegram.org/bots/webapps#validating-data-received-via-the-mini-app
-"""
 import hashlib
 import hmac
 from urllib.parse import parse_qsl
@@ -13,10 +6,6 @@ from app.config import settings
 
 
 def validate_init_data(init_data: str) -> dict | None:
-    """
-    initData satrini tekshiradi va to'g'ri bo'lsa parsed dict qaytaradi,
-    noto'g'ri bo'lsa None qaytaradi.
-    """
     try:
         parsed = dict(parse_qsl(init_data, strict_parsing=True))
     except ValueError:
@@ -39,9 +28,4 @@ def validate_init_data(init_data: str) -> dict | None:
 
 
 def is_dev_mode_bypass(init_data: str) -> bool:
-    """
-    MVP/dev rejimida brauzerdan to'g'ridan-to'g'ri ochib test qilish uchun
-    'dev_mode' so'zi bilan boshlansa tekshiruvni o'tkazib yuboradi.
-    PRODUCTIONDA BU FUNKSIYA OLIB TASHLANISHI SHART!
-    """
     return settings.DEBUG and init_data == "dev_mode_bypass"

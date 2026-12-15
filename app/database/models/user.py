@@ -1,14 +1,17 @@
-"""
-User modeli.
-Uch xil rol: admin, manager, worker (ishchi).
-"""
 import enum
 from datetime import datetime
+from typing import TYPE_CHECKING
 
-from sqlalchemy import BigInteger, DateTime, Enum, Float, ForeignKey, Integer, String, func
+from sqlalchemy import BigInteger, DateTime, Enum, Float, Integer, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.engine import Base
+
+if TYPE_CHECKING:
+    from app.database.models.attendance import Attendance
+    from app.database.models.task import TaskCompletion
+    from app.database.models.transaction import BalanceTransaction
+    from app.database.models.notification import Notification
 
 
 class UserRole(str, enum.Enum):
@@ -18,9 +21,9 @@ class UserRole(str, enum.Enum):
 
 
 class UserStatus(str, enum.Enum):
-    PENDING = "pending"      # Ro'yxatdan o'tgan, admin tasdiqlamagan
-    ACTIVE = "active"        # Faol ishchi
-    BLOCKED = "blocked"      # Bloklangan
+    PENDING = "pending"
+    ACTIVE = "active"
+    BLOCKED = "blocked"
 
 
 class User(Base):
@@ -37,7 +40,6 @@ class User(Base):
     role: Mapped[UserRole] = mapped_column(Enum(UserRole), default=UserRole.WORKER, nullable=False)
     status: Mapped[UserStatus] = mapped_column(Enum(UserStatus), default=UserStatus.PENDING, nullable=False)
 
-    # Admin panelga kirish uchun (faqat admin/manager rolida ishlatiladi)
     login: Mapped[str | None] = mapped_column(String(255), unique=True, nullable=True)
     password_hash: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
@@ -49,7 +51,6 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
-    # Relationships
     attendances: Mapped[list["Attendance"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     task_completions: Mapped[list["TaskCompletion"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     transactions: Mapped[list["BalanceTransaction"]] = relationship(

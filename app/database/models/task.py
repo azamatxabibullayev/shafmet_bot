@@ -1,13 +1,14 @@
-"""
-Task (topshiriq) va TaskCompletion (bajarilgan topshiriq) modellari.
-"""
 import enum
+from typing import TYPE_CHECKING
 from datetime import datetime
 
 from sqlalchemy import DateTime, Enum, Float, ForeignKey, Integer, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.engine import Base
+
+if TYPE_CHECKING:
+    from app.database.models.user import User
 
 
 class TaskStatus(str, enum.Enum):
@@ -17,14 +18,13 @@ class TaskStatus(str, enum.Enum):
 
 
 class Task(Base):
-    """Topshiriq shabloni (manager/admin tomonidan yaratiladi, MVP'da random generatsiya qilinadi)."""
     __tablename__ = "tasks"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     subtitle: Mapped[str] = mapped_column(String(255), nullable=True)
     description: Mapped[str] = mapped_column(Text, nullable=True)
-    icon: Mapped[str] = mapped_column(String(64), default="broom")  # frontend ikonka kodi
+    icon: Mapped[str] = mapped_column(String(64), default="broom")
     bonus_amount: Mapped[float] = mapped_column(Float, default=5000.0)
     duration_hours: Mapped[float] = mapped_column(Float, default=1.0)
     deadline_time: Mapped[str] = mapped_column(String(16), default="15:00")
@@ -35,7 +35,6 @@ class Task(Base):
 
 
 class TaskCompletion(Base):
-    """Ishchining bitta topshiriqni bajarganligi haqidagi yozuv."""
     __tablename__ = "task_completions"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)

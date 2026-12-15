@@ -1,14 +1,14 @@
-"""
-Attendance (davomat) modeli.
-Ishchining har kunlik kelish/ketish vaqtini, Face ID rasmini saqlaydi.
-"""
 import enum
+from typing import TYPE_CHECKING
 from datetime import datetime, date
 
 from sqlalchemy import Boolean, Date, DateTime, Enum, Float, ForeignKey, Integer, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.engine import Base
+
+if TYPE_CHECKING:
+    from app.database.models.user import User
 
 
 class AttendanceStatus(str, enum.Enum):
@@ -30,10 +30,9 @@ class Attendance(Base):
     check_in_photo_url: Mapped[str | None] = mapped_column(String(512), nullable=True)
     check_out_photo_url: Mapped[str | None] = mapped_column(String(512), nullable=True)
 
-    # Kelajakda geolokatsiya tekshiruvi uchun tayyor maydonlar
     check_in_latitude: Mapped[float | None] = mapped_column(Float, nullable=True)
     check_in_longitude: Mapped[float | None] = mapped_column(Float, nullable=True)
-    is_inside_shop: Mapped[bool] = mapped_column(Boolean, default=True)  # MVP: doim True
+    is_inside_shop: Mapped[bool] = mapped_column(Boolean, default=True)
 
     status: Mapped[AttendanceStatus] = mapped_column(Enum(AttendanceStatus), default=AttendanceStatus.CHECKED_IN)
 

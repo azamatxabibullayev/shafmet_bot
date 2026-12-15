@@ -1,7 +1,3 @@
-"""
-WebApp API router.
-Frontend (figma dizayn asosidagi HTML/JS) shu endpointlarga so'rov yuboradi.
-"""
 import random
 from datetime import date
 
@@ -28,18 +24,12 @@ from app.webapp.utils import save_base64_photo
 router = APIRouter(prefix="/api", tags=["webapp"])
 
 
-# ---------------------------------------------------------------------------
-# PROFIL / FOYDALANUVCHI
-# ---------------------------------------------------------------------------
 
 @router.get("/me", response_model=UserOut)
 async def get_me(user: User = Depends(get_current_user)):
     return user
 
 
-# ---------------------------------------------------------------------------
-# DAVOMAT (ishga kelish / ketish, Face ID)
-# ---------------------------------------------------------------------------
 
 @router.get("/attendance/today")
 async def get_today_status(
@@ -79,9 +69,6 @@ async def check_out(
     return attendance
 
 
-# ---------------------------------------------------------------------------
-# TOPSHIRIQLAR
-# ---------------------------------------------------------------------------
 
 @router.get("/tasks/today", response_model=list[TaskOut])
 async def get_today_tasks(
@@ -111,7 +98,6 @@ async def complete_task(
     photo_url = save_base64_photo(data.photo_base64, prefix=f"task_{user.id}")
     completion = await task_service.complete_task(session, user.id, data.task_id, photo_url)
 
-    # Telegram orqali xabar yuboramiz
     task = await task_service.get_task_by_id(session, data.task_id)
     await notify_user(
         telegram_id=user.telegram_id,
@@ -126,9 +112,6 @@ async def complete_task(
     }
 
 
-# ---------------------------------------------------------------------------
-# ISH KUNLARI (KALENDAR)
-# ---------------------------------------------------------------------------
 
 @router.get("/calendar/{year}/{month}")
 async def get_month_calendar(
@@ -136,16 +119,11 @@ async def get_month_calendar(
     month: int,
     user: User = Depends(get_current_user),
 ):
-    """
-    MVP: figma dizayndagi kabi tasodifiy ish/dam kunlari generatsiya qilinadi.
-    Kelajakda: haqiqiy Attendance jadvali asosida hisoblanadi.
-    """
     import calendar as cal_module
 
     days_in_month = cal_module.monthrange(year, month)[1]
     today_day = date.today().day if (date.today().year == year and date.today().month == month) else 0
 
-    # Tasodifiy dam kunlarini tanlaymiz (2 kun, MVP uchun)
     off_days = sorted(random.sample(range(1, days_in_month + 1), k=min(2, days_in_month)))
 
     days = []
@@ -165,9 +143,6 @@ async def get_month_calendar(
     }
 
 
-# ---------------------------------------------------------------------------
-# BALANS / BONUSLAR / TRANSAKSIYALAR
-# ---------------------------------------------------------------------------
 
 @router.get("/balance/summary", response_model=MonthlySummaryOut)
 async def get_balance_summary(
@@ -181,7 +156,7 @@ async def get_balance_summary(
         total_penalty=summary["total_penalty"],
         net_total=summary["net_total"],
         transactions_count=summary["transactions_count"],
-        work_days=22,   # MVP: statik qiymat, keyin haqiqiy hisoblanadi
+        work_days=22,
         off_days=8,
     )
 
@@ -195,9 +170,6 @@ async def get_transactions(
     return transactions
 
 
-# ---------------------------------------------------------------------------
-# BILDIRISHNOMALAR
-# ---------------------------------------------------------------------------
 
 @router.get("/notifications", response_model=list[NotificationOut])
 async def get_notifications(

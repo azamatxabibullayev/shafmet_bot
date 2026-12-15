@@ -1,6 +1,3 @@
-"""
-FastAPI uchun umumiy dependency'lar.
-"""
 import json
 
 from fastapi import Header, HTTPException, Depends
@@ -16,12 +13,7 @@ async def get_current_user(
     x_telegram_init_data: str = Header(..., alias="X-Telegram-Init-Data"),
     session: AsyncSession = Depends(get_session),
 ) -> User:
-    """
-    Header'dan kelgan Telegram initData'ni tekshiradi va foydalanuvchini qaytaradi.
-    Agar foydalanuvchi DB'da bo'lmasa - avtomatik yaratadi (start bosmagan bo'lsa ham).
-    """
     if is_dev_mode_bypass(x_telegram_init_data):
-        # Faqat lokal test uchun - DEV_TELEGRAM_ID bilan ishlaydi
         user = await get_user_by_telegram_id(session, 111111111)
         if not user:
             user, _ = await get_or_create_user(session, 111111111, "Test Foydalanuvchi (DEV)")

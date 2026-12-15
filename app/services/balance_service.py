@@ -1,12 +1,7 @@
-"""
-Balance service - balansni boshqarish (bonus +, jarima -) va oylik hisobotlar.
-Bu eng muhim biznes-logika: ishchining balansiga pul qo'shish/ayirish va
-oylik umumiy bonusni hisoblash shu yerda amalga oshadi.
-"""
 from datetime import datetime
 from calendar import monthrange
 
-from sqlalchemy import select, func
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.models import (
@@ -26,15 +21,11 @@ async def add_transaction(
     reason: str,
     created_by_id: int | None = None,
 ) -> BalanceTransaction:
-    """
-    Balansga bonus qo'shadi yoki jarima yozadi, balansni yangilaydi
-    va notification yaratadi (keyin bot orqali yuboriladi).
-    """
     user = await session.get(User, user_id)
     if not user:
         raise ValueError(f"User {user_id} topilmadi")
 
-    amount = abs(amount)  # har doim musbat saqlanadi, ishora `type` orqali aniqlanadi
+    amount = abs(amount)
 
     transaction = BalanceTransaction(
         user_id=user_id,
@@ -75,10 +66,6 @@ async def get_user_balance(session: AsyncSession, user_id: int) -> float:
 
 
 async def get_monthly_bonus_total(session: AsyncSession, user_id: int, year: int, month: int) -> dict:
-    """
-    Berilgan oy uchun jami bonus, jami jarima va sof summani hisoblaydi.
-    Profil sahifasidagi "bu oy qancha bonus oldim" statistikasi shu yerdan keladi.
-    """
     start = datetime(year, month, 1)
     last_day = monthrange(year, month)[1]
     end = datetime(year, month, last_day, 23, 59, 59)

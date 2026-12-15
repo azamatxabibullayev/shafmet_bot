@@ -1,9 +1,3 @@
-"""
-Start handler.
-- /start bosilganda foydalanuvchi avtomatik ro'yxatdan o'tadi (status=PENDING)
-- Admin/manager xabardor qilinadi (kelajakda admin panel orqali tasdiqlash bo'ladi)
-- MVP bosqichida: status tekshirilmasdan ham WebApp ochiladi (chunki admin panel hali yo'q)
-"""
 from aiogram import Router, F
 from aiogram.filters import CommandStart
 from aiogram.types import Message
@@ -32,7 +26,6 @@ async def cmd_start(message: Message, session: AsyncSession):
             "🔑 Tizimga kirish uchun login va parolingizni administratordan oling.\n\n"
             "Quyidagi tugma orqali ilovani ochishingiz mumkin 👇"
         )
-        # Kelajakda: bu yerda barcha adminlarga "yangi foydalanuvchi ro'yxatdan o'tdi" xabari yuboriladi
         for admin_id in settings.admin_ids_list:
             try:
                 await message.bot.send_message(
@@ -59,6 +52,4 @@ async def cmd_start(message: Message, session: AsyncSession):
 
 @router.message(F.text == "🏠 Ilovani ochish")
 async def open_webapp_text(message: Message):
-    # Reply keyboard tugmasi web_app bilan kelganda Telegram avtomatik ochadi,
-    # bu handler faqat fallback sifatida turadi.
     await message.answer("Ilovani pastdagi tugma orqali oching 👇", reply_markup=webapp_open_keyboard())

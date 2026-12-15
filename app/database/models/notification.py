@@ -1,15 +1,14 @@
-"""
-Notification modeli.
-Balansga bonus/jarima qo'shilganda ishchiga yuboriladigan bildirishnoma.
-Bot orqali ham, webapp "bildirishnomalar" sahifasida ham ko'rsatiladi.
-"""
 import enum
+from typing import TYPE_CHECKING
 from datetime import datetime
 
 from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, Integer, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database.engine import Base
+
+if TYPE_CHECKING:
+    from app.database.models.user import User
 
 
 class NotificationType(str, enum.Enum):

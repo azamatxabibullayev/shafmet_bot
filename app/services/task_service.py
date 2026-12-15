@@ -1,8 +1,3 @@
-"""
-Task service - topshiriqlar bilan ishlash.
-MVP bosqichida: tayyor shablonlar puldan tasodifiy tanlanadi (figma dizayndagi kabi).
-Kelajakda: admin panel orqali manager/admin o'zi topshiriq yaratadi.
-"""
 import random
 
 from sqlalchemy import select
@@ -12,7 +7,6 @@ from app.database.models import Task, TaskCompletion, TaskStatus
 from app.services.balance_service import add_transaction
 from app.database.models import TransactionType
 
-# MVP uchun tayyor topshiriq shablonlari (figma dizayndagiga mos)
 TASK_TEMPLATES = [
     {
         "title": "Tozalikga Rioya Qilish",
@@ -54,7 +48,6 @@ TASK_TEMPLATES = [
 
 
 async def seed_tasks_if_empty(session: AsyncSession):
-    """Tasks jadvali bo'sh bo'lsa, shablonlardan dastlabki yozuvlarni yaratadi."""
     result = await session.execute(select(Task))
     existing = result.scalars().first()
     if existing:
@@ -67,7 +60,6 @@ async def seed_tasks_if_empty(session: AsyncSession):
 
 
 async def get_random_tasks_for_today(session: AsyncSession, count: int = 2) -> list[Task]:
-    """Bugungi kun uchun tasodifiy topshiriqlarni tanlaydi (MVP: doim shu jadvaldan random)."""
     result = await session.execute(select(Task))
     all_tasks = list(result.scalars().all())
     if not all_tasks:
@@ -86,12 +78,6 @@ async def complete_task(
     task_id: int,
     photo_url: str,
 ) -> TaskCompletion:
-    """
-    Ishchi topshiriqni bajarganda chaqiriladi:
-    1. TaskCompletion yozuvi yaratiladi (rasm bilan)
-    2. Balansga avtomatik bonus qo'shiladi
-    3. Notification yaratiladi (balance_service ichida)
-    """
     task = await get_task_by_id(session, task_id)
     if not task:
         raise ValueError(f"Task {task_id} topilmadi")
@@ -107,7 +93,6 @@ async def complete_task(
     await session.commit()
     await session.refresh(completion)
 
-    # Balansga bonus qo'shamiz
     await add_transaction(
         session=session,
         user_id=user_id,

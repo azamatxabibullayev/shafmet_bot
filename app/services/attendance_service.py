@@ -1,6 +1,3 @@
-"""
-Attendance service - ishchining ishga kelish/ketishini boshqarish.
-"""
 from datetime import date, datetime
 
 from sqlalchemy import select
@@ -20,7 +17,6 @@ async def get_today_attendance(session: AsyncSession, user_id: int) -> Attendanc
 
 
 async def check_in(session: AsyncSession, user_id: int, photo_url: str | None = None) -> Attendance:
-    """Ishchini ishga keldi deb belgilaydi (Face ID rasm bilan)."""
     existing = await get_today_attendance(session, user_id)
     if existing:
         return existing
@@ -30,7 +26,7 @@ async def check_in(session: AsyncSession, user_id: int, photo_url: str | None = 
         work_date=date.today(),
         check_in_time=datetime.now(),
         check_in_photo_url=photo_url,
-        is_inside_shop=True,  # MVP bosqichida geolokatsiya tekshirilmaydi
+        is_inside_shop=True,
         status=AttendanceStatus.CHECKED_IN,
     )
     session.add(attendance)
@@ -40,7 +36,6 @@ async def check_in(session: AsyncSession, user_id: int, photo_url: str | None = 
 
 
 async def check_out(session: AsyncSession, user_id: int, photo_url: str | None = None) -> Attendance | None:
-    """Ishchini ishdan ketdi deb belgilaydi."""
     attendance = await get_today_attendance(session, user_id)
     if not attendance:
         return None
