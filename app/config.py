@@ -23,14 +23,6 @@ class Settings(BaseSettings):
     POSTGRES_HOST: str = "localhost"
     POSTGRES_PORT: int = 5432
 
-    JWT_SECRET: str = ""
-    JWT_ALGORITHM: str = "HS256"
-    JWT_EXPIRE_MINUTES: int = 60 * 24 * 7
-
-    SHOP_LATITUDE: float = 41.311081
-    SHOP_LONGITUDE: float = 69.279737
-    SHOP_RADIUS_METERS: int = 150
-
     @property
     def database_url(self) -> str:
         return (
